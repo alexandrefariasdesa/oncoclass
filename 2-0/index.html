@@ -156,7 +156,8 @@ section{padding-block:clamp(76px,10vw,128px);position:relative}
 /* bônus */
 .bsum{font-size:15.5px;color:var(--soft);max-width:60ch}
 .bsum b{font-family:var(--serif);font-size:28px;color:var(--gold);font-weight:600}
-.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:44px}
+.bgrid>.bn{grid-column:span 2}.bgrid>.bn:nth-child(4){grid-column:2/span 2}
 .bn .core{display:flex;flex-direction:column}
 .bn .img{aspect-ratio:4/3;overflow:hidden;position:relative}
 .bn .img img{width:100%;height:100%;object-fit:cover;transition:filter .8s var(--ease)}
@@ -365,7 +366,7 @@ s.red{color:#ff5a64;text-decoration-thickness:2px;font-weight:700}
 .of .pay b{color:var(--ivory)}
 
 @media (max-width:1000px){
-  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid>.bn,.bgrid>.bn:nth-child(4){grid-column:auto}.bgrid>.bn:nth-child(5){grid-column:1/-1}
   .cal{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
@@ -575,7 +576,8 @@ fbq('init','1606696444389111');fbq('track','PageView');
       <div class="row">Mentoria de LinkedIn ao vivo em 21/12<b>R$ 997</b></div>
       <div class="row">Aula completa Sobrafo 2027<b>R$ 697</b></div>
       <div class="row">Aula de currículo e LinkedIn<b>R$ 497</b></div>
-      <div class="row tot">Total<b>R$ 11.179</b></div>
+      <div class="row">E-book: 100 questões comentadas por mim<b>R$ 197</b></div>
+      <div class="row tot">Total<b>R$ 11.376</b></div>
     </div></div>
     <div class="head c reveal" style="margin-top:72px"><h2>Escolha a <em>sua condição.</em></h2><p class="lead" id="offLead"></p></div>
     <div class="offers" id="offers"></div>
@@ -677,7 +679,8 @@ fbq('init','1606696444389111');fbq('track','PageView');
     {ate:'2026-11-30T22:00:00-03:00',quando:'Só na live',img:'b-imersao.jpg',t:'Um dia inteiro ao meu lado, presencialmente',d:'As 20 primeiras inscrições participam de um dia inteiro comigo no sábado, 29/05/2027: uma aula minha e uma do meu marido, especialista em manipulação de quimioterápicos. Convidados, local e horários serão comunicados até março de 2027.',v:1997},
     {ate:'2026-11-30T23:59:59-03:00',quando:'Até 30/11, 23h59',img:'b-linkedin.jpg',t:'Seu LinkedIn analisado por mim, ao vivo',d:'21/12, às 19h30: análise de perfil e posicionamento no LinkedIn, em grupo, comigo.',v:997},
     {ate:'2026-12-01T23:59:59-03:00',quando:'Até 01/12, 23h59',img:'b-sobrafo.jpg',t:'O mapa que eu segui até o título da Sobrafo',d:'O caminho que eu segui para o título: o que estudar, em que ordem e como chegar seguro no dia da prova. Liberada na plataforma até 23/12/2026.',v:697},
-    {ate:'2026-12-02T23:59:59-03:00',quando:'Até 02/12, 23h59',img:'b-curriculo.jpg',t:'O currículo que faz o recrutador te chamar',d:'Como descrever a sua experiência na oncologia e o que o recrutador olha primeiro. Liberada na plataforma até 23/12/2026.',v:497}
+    {ate:'2026-12-02T23:59:59-03:00',quando:'Até 02/12, 23h59',img:'b-curriculo.jpg',t:'O currículo que faz o recrutador te chamar',d:'Como descrever a sua experiência na oncologia e o que o recrutador olha primeiro. Liberada na plataforma até 23/12/2026.',v:497},
+    {ate:'2026-12-04T23:59:59-03:00',quando:'Até 04/12, 23h59',img:'b-ebook.jpg',t:'100 questões para treinar como na prova',d:'E-book com 100 questões de oncologia, gabarito e respostas comentadas por mim, para estudar no seu ritmo. Liberado na plataforma até 23/12/2026.',v:197}
   ];
   var EV=[
     ['2027-01-27','t','Aula técnica 1','ao vivo'],['2027-01-30','c','Convidado: manipulação de antineoplásicos','gravada, disponível até'],
@@ -719,13 +722,13 @@ fbq('init','1606696444389111');fbq('track','PageView');
       function cardAntes(al){
         return '<div class="shell of '+(al?'al':'ex')+' reveal on"><div class="core"><div class="band '+(al?'b-al':'b-ex')+'"><i class="ph-bold '+(al?'ph-seal-check':'ph-user-plus')+'"></i>'+(al?'Já sou aluno':'Ainda não sou aluno')+'</div><div class="tmr"><i class="ph-bold ph-timer"></i><span>A live começa em</span><b class="tm">--:--:--</b></div>'+
         '<h3>'+(al?'Condição de aluno':'Oncoclass 2.0 · condição Black')+'</h3><p class="note">'+(al?'Para quem já comprou a Oncoclass ou o Onco Start.':'Para quem vai entrar na Oncoclass pela primeira vez.')+'</p>'+
-        '<p class="from">de <s class="red">R$ 11.179</s> por</p><div class="soon"><i class="ph-light ph-lock-simple"></i><b>Revelo ao vivo</b><span>segunda, 30/11, às 19h30</span></div>'+
+        '<p class="from">de <s class="red">R$ 11.376</s> por</p><div class="soon"><i class="ph-light ph-lock-simple"></i><b>Revelo ao vivo</b><span>segunda, 30/11, às 19h30</span></div>'+
         '<p class="pay">O menor preço só existe durante a live.</p>'+
         '<a class="btn" href="https://chat.whatsapp.com/KlG3CuNjFVPEnrS69Zedyw" target="_blank" rel="noopener">Entrar no grupo da Black <span class="ic"><i class="ph-bold ph-arrow-up-right"></i></span></a></div></div>';}
       function card(al){var v=al?(live?997:1297):(live?1197:1497),dep=al?1297:1497;
         return '<div class="shell of '+(al?'al':'ex')+' reveal on"><div class="core"><div class="band '+(al?'b-al':'b-ex')+'"><i class="ph-bold '+(al?'ph-seal-check':'ph-user-plus')+'"></i>'+(al?'Já sou aluno':'Ainda não sou aluno')+'</div><div class="tmr"><i class="ph-bold ph-timer"></i><span>'+(live?'Este preço sobe em':'Inscrições encerram em')+'</span><b class="tm">--:--:--</b></div>'+
         '<h3>'+(al?'Condição de aluno':'Oncoclass 2.0 · condição Black')+'</h3><p class="note">'+(al?'Para quem já comprou a Oncoclass ou o Onco Start. Você confirma o e-mail de compra antes do pagamento.':'Para quem vai entrar na Oncoclass pela primeira vez.')+'</p>'+
-        '<p class="from">de <s class="red">R$ 11.179</s> por apenas</p><div class="parc">12x de</div><div class="val"><small>R$</small>'+PARC[v]+'</div><p class="pay">ou <b>R$ '+fmt(v)+'</b> à vista</p>'+
+        '<p class="from">de <s class="red">R$ 11.376</s> por apenas</p><div class="parc">12x de</div><div class="val"><small>R$</small>'+PARC[v]+'</div><p class="pay">ou <b>R$ '+fmt(v)+'</b> à vista</p>'+
         (live?'<span class="after">Depois das 22h de 30/11: 12x de R$ '+PARC[dep]+'</span>':'')+
         (al?'<button class="btn" type="button" id="btnAluna">Entrar como aluno <span class="ic"><i class="ph-bold ph-arrow-up-right"></i></span></button>':'<a class="btn" href="'+CHECKOUT['black_'+fase]+'">Quero entrar <span class="ic"><i class="ph-bold ph-arrow-up-right"></i></span></a>')+'</div></div>';}
       var key=fase;
