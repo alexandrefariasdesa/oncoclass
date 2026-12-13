@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel · NPS Oncoclass 1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#220C21;--base:#3A1838;--acento:#6E3A6A;--claro:#EADFE9;--ouro:#D2A85E;--marfim:#F6F1E9;--mudo:#B9A6B6;--ok:#7FC8A0;--mal:#E58C8C;--neu:#D9C27A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--fundo);color:var(--marfim);line-height:1.45;font-size:14px}
+.w{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+header img{height:30px}
+h1{font-size:20px;font-weight:700}
+h2{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro);margin:30px 0 12px}
+.sub{color:var(--mudo);font-size:13px}
+.login{max-width:360px;margin:80px auto;text-align:center}
+.login input{width:100%;margin:16px 0 10px;padding:13px;border-radius:10px;border:1px solid rgba(246,241,233,.25);background:rgba(246,241,233,.06);color:var(--marfim);font:500 15px inherit}
+button.b{padding:12px 18px;border:0;border-radius:999px;background:var(--ouro);color:#2a1028;font:800 14px 'Montserrat',sans-serif;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{background:rgba(246,241,233,.05);border:1px solid rgba(246,241,233,.1);border-radius:12px;padding:14px}
+.k .n{font-size:28px;font-weight:800;margin-top:2px}
+.k .l{font-size:12px;color:var(--mudo);font-weight:600}
+.k.dest{border-color:var(--ouro)}
+.dist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:10px}
+.dist i{display:block}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid rgba(246,241,233,.1)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(246,241,233,.08);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);font-weight:700;background:rgba(246,241,233,.04)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.q1{background:rgba(127,200,160,.18);color:var(--ok)}.q2{background:rgba(229,140,140,.2);color:var(--mal)}.q3{background:rgba(246,241,233,.1);color:var(--claro)}.q4{background:rgba(217,194,122,.16);color:var(--neu)}
+.pos{color:var(--ok)}.neg{color:var(--mal)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.filtros button{padding:7px 12px;border-radius:999px;border:1px solid rgba(246,241,233,.2);background:none;color:var(--claro);font:600 12.5px 'Montserrat',sans-serif;cursor:pointer}
+.filtros button.on{background:var(--ouro);color:#2a1028;border-color:var(--ouro)}
+.ab{display:grid;gap:10px}
+.ab .it{background:rgba(246,241,233,.045);border-left:3px solid var(--acento);border-radius:8px;padding:12px 14px}
+.ab .meta{font-size:12px;color:var(--mudo);margin-bottom:5px}
+.ab .it.d{border-left-color:var(--mal)}.ab .it.p{border-left-color:var(--ok)}
+.nota{font-size:12.5px;color:var(--mudo);margin-top:8px}
+.aviso{background:rgba(229,140,140,.12);border:1px solid rgba(229,140,140,.4);padding:10px 14px;border-radius:10px;margin-top:12px;font-size:13px}
+</style>
+</head>
+<body><div class="w" id="app"></div>
+<script>
+var URL_RPC='https://dbususnqmikxfllvtitl.supabase.co/rest/v1/rpc/nps_painel';
+var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRidXN1c25xbWlreGZsbHZ0aXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExNDI2MzcsImV4cCI6MjEwNjcxODYzN30.0TjGZ5ao1dY3TJOfzNuS4vDzc55lAUFdzYntqDw79gU';
+var ENT=[['ao_vivo','Aula ao vivo de quarta'],['gravacao','Gravação'],['pdf','Material em PDF'],['mapa','Mapa da aula'],['grupo','Grupo de assinantes'],['acervo','Acervo 2025 (trimestral)']];
+var ROT={status:{segue_1:'Segue na 1.0',migrou_2:'Migrou p/ 2.0',saiu:'Saiu'},motivo_saida:{preco:'Preço',tempo:'Falta de tempo',conteudo:'Conteúdo',formato:'Formato/horário',aprendi:'Já aprendeu',outro:'Outro'},
+  atuacao:{onco_hosp:'Onco hospitalar',onco_clinica:'Clínica/ambulatório onco',farmacia_outra:'Farmácia, outra área',industria:'Indústria/pesquisa',estudante:'Estudante/residente',outra_saude:'Outra área da saúde'},
+  aulas:{'0':'Nenhuma','1-3':'1 a 3','4-7':'4 a 7','8+':'8 ou mais'},horario:{ter_qui_noite:'Ter–qui noite',seg_sex_noite:'Seg/sex noite',sab_manha:'Sábado manhã',gravado:'Tanto faz (gravado)'},
+  duracao:{ate1h:'Até 1h','1h-1h30':'1h–1h30','1h30-2h':'1h30–2h',mais2h:'Mais de 2h'},modo:{ao_vivo:'Ao vivo',gravado:'Gravado',os_dois:'Os dois'},aula_top:{a01:'1 · Expert em Oncologia',a02:'2 · Grupos farmacológicos',a03:'3 · CAR-T',a04:'4 · Cálculos',a05:'5 · Pesquisa clínica',a06:'6 · ADC',a07:'7 · Onco-hemato',a08:'8 · Biespecíficos',a09:'9 · Emergências',a10:'10 · mRNA',a11:'11 · Carreira',a12:'12 · Profissional do futuro',nao_lembro:'Não lembra'}};
+var app=document.getElementById('app'), DADOS=null, FILTRO='todos';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nps(arr){var n=arr.length;if(!n)return null;var p=arr.filter(function(x){return x>=9}).length,d=arr.filter(function(x){return x<=6}).length;return {v:Math.round((p-d)/n*100),n:n,p:p,d:d,neu:n-p-d}}
+function fmt(x){return x==null?'–':(x>0?'+':'')+x}
+function pct(a,b){return b?Math.round(a/b*100)+'%':'–'}
+function corr(xs,ys){var n=xs.length;if(n<5)return null;var mx=xs.reduce(function(a,b){return a+b})/n,my=ys.reduce(function(a,b){return a+b})/n,sxy=0,sx=0,sy=0;
+  for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sx+=(xs[i]-mx)*(xs[i]-mx);sy+=(ys[i]-my)*(ys[i]-my)}return (sx&&sy)?sxy/Math.sqrt(sx*sy):null}
+function login(msg){
+  app.innerHTML='<div class="login"><img src="../img/logo.svg" alt="" style="height:36px"><h1 style="margin-top:20px">Painel da pesquisa NPS</h1>'+
+    '<input type="password" id="s" placeholder="Senha do painel">'+'<button class="b" id="e">Entrar</button>'+(msg?'<p class="aviso">'+msg+'</p>':'')+'</div>';
+  var go=function(){carrega(document.getElementById('s').value)};
+  document.getElementById('e').onclick=go;document.getElementById('s').onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function carrega(senha){
+  fetch(URL_RPC,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_senha:senha})})
+  .then(function(r){return r.json()}).then(function(j){ if(!j||!j.respostas) return login('Senha incorreta.'); sessionStorage.npsS=senha; DADOS=j; desenha(); })
+  .catch(function(){login('Não consegui carregar. Tente de novo.')});
+}
+function desenha(){
+  var todas=DADOS.respostas.map(function(x){var r=x.respostas||{};r._x=x;return r});
+  var base=todas.filter(function(r){return typeof r.nps==='number'});
+  var L=base.filter(function(r){return FILTRO==='todos'||r.status===FILTRO});
+  var g=nps(L.map(function(r){return r.nps}))||{v:null,n:0,p:0,d:0,neu:0};
+  var comp=todas.filter(function(r){return r._x.completo}).length;
+  var h='<header><div><img src="../img/logo.svg" alt=""><h1 style="margin-top:10px">Pesquisa NPS · Oncoclass 1.0</h1><p class="sub">Atualizado '+new Date().toLocaleString('pt-BR')+' · <a href="#" id="rel" style="color:var(--ouro)">recarregar</a> · <a href="#" id="csv" style="color:var(--ouro)">baixar CSV</a></p></div></header>';
+  h+='<div class="filtros">'+[['todos','Todos'],['segue_1','Seguem na 1.0'],['migrou_2','Migraram p/ 2.0'],['saiu','Saíram']].map(function(f){return '<button data-f="'+f[0]+'" class="'+(FILTRO===f[0]?'on':'')+'">'+f[1]+'</button>'}).join('')+'</div>';
+  h+='<h2>Visão geral</h2><div class="kpis">'+
+    '<div class="k dest"><div class="l">NPS geral</div><div class="n">'+fmt(g.v)+'</div><div class="dist">'+(g.n?'<i style="width:'+g.d/g.n*100+'%;background:var(--mal)"></i><i style="width:'+g.neu/g.n*100+'%;background:var(--neu)"></i><i style="width:'+g.p/g.n*100+'%;background:var(--ok)"></i>':'')+'</div></div>'+
+    '<div class="k"><div class="l">Responderam o NPS</div><div class="n">'+g.n+'</div><div class="nota">'+(DADOS.enviados?pct(base.length,DADOS.enviados)+' dos '+DADOS.enviados+' convidados':'')+'</div></div>'+
+    '<div class="k"><div class="l">Pesquisa completa</div><div class="n">'+comp+'</div><div class="nota">'+pct(comp,todas.length)+' de quem começou</div></div>'+
+    '<div class="k"><div class="l">Promotores · 9–10</div><div class="n pos">'+pct(g.p,g.n)+'</div><div class="nota">'+g.p+' pessoas</div></div>'+
+    '<div class="k"><div class="l">Neutros · 7–8</div><div class="n">'+pct(g.neu,g.n)+'</div><div class="nota">'+g.neu+' pessoas</div></div>'+
+    '<div class="k"><div class="l">Detratores · 0–6</div><div class="n neg">'+pct(g.d,g.n)+'</div><div class="nota">'+g.d+' pessoas</div></div></div>';
+  if(g.n && g.n<30) h+='<p class="aviso">Amostra pequena ('+g.n+' respostas): leia os números como sinal, não como conclusão. O NPS fica estável a partir de umas 30 respostas por grupo.</p>';
+
+  // por entregável
+  var linhas=ENT.map(function(e){
+    var k=e[0], resp=L.filter(function(r){return r['uso_'+k]&&r['uso_'+k]!=='nao_tinha'}), usou=resp.filter(function(r){return r['uso_'+k]==='bastante'||r['uso_'+k]==='pouco'});
+    var notas=usou.filter(function(r){return typeof r['nota_'+k]==='number'});
+    var ne=nps(notas.map(function(r){return r['nota_'+k]}));
+    var mais=L.filter(function(r){return r.mais_importante===k}).length, menos=L.filter(function(r){return r.menos_falta===k}).length;
+    var c=corr(notas.map(function(r){return r['nota_'+k]}),notas.map(function(r){return r.nps}));
+    return {k:k,t:e[1],n:resp.length,uso:usou.length,bastante:resp.filter(function(r){return r['uso_'+k]==='bastante'}).length,
+      naosabia:resp.filter(function(r){return r['uso_'+k]==='nao_sabia'}).length,ne:ne,media:notas.length?(notas.reduce(function(a,r){return a+r['nota_'+k]},0)/notas.length):null,
+      mais:mais,menos:menos,imp:usou.length?mais/usou.length:0,corr:c};
+  });
+  // matriz relativa: importância = média do ranking (escolhido como mais importante entre quem usou + peso na nota geral); nota = NPS do entregável
+  var com=linhas.filter(function(l){return l.ne});
+  var rk=function(arr,f){var o=arr.slice().sort(function(a,b){return f(a)-f(b)});arr.forEach(function(l){l['_r'+f.n]=o.indexOf(l)})};
+  var fImp=function(l){return l.imp};fImp.n='i';var fCor=function(l){return l.corr==null?-1:l.corr};fCor.n='c';var fNps=function(l){return l.ne.v};fNps.n='v';
+  rk(com,fImp);rk(com,fCor);rk(com,fNps);
+  com.forEach(function(l){l._imp=(l._ri+l._rc)/2});
+  var meio=(com.length-1)/2, sI=com.map(function(l){return l._imp}).sort(function(a,b){return a-b}), mI=sI.length?sI[Math.floor(sI.length/2)]:0;
+  linhas.forEach(function(l){ if(!l.ne){l.q=['q3','Sem dados'];return}
+    var alto=l._rv>meio, imp=l._imp>=mI;
+    l.q = imp ? (alto?['q1','Manter e destacar']:['q2','Corrigir primeiro']) : (alto?['q4','Manter sem investir']:['q3','Simplificar ou cortar']); });
+  h+='<h2>Entregáveis</h2><div class="tw"><table><thead><tr><th>Entregável</th><th>Usou</th><th>Não sabia</th><th>NPS do entregável</th><th>Média 0–10</th><th>Mais importante</th><th>Menos falta</th><th>Peso na nota geral</th><th>Decisão</th></tr></thead><tbody>'+
+    linhas.map(function(l){return '<tr><td><b>'+esc(l.t)+'</b></td><td class="num">'+pct(l.uso,l.n)+' <span class="sub">('+pct(l.bastante,l.n)+' bastante)</span></td><td class="num'+(l.n&&l.naosabia/l.n>=.15?' neg':'')+'">'+pct(l.naosabia,l.n)+'</td>'+
+      '<td class="num"><b>'+(l.ne?fmt(l.ne.v):'–')+'</b> <span class="sub">'+(l.ne?'n='+l.ne.n:'')+'</span></td><td class="num">'+(l.media!=null?l.media.toFixed(1).replace('.',','):'–')+'</td>'+
+      '<td class="num">'+l.mais+'</td><td class="num">'+l.menos+'</td><td class="num">'+(l.corr==null?'<span class="sub">poucos dados</span>':l.corr.toFixed(2).replace('.',','))+'</td><td><span class="tag '+l.q[0]+'">'+l.q[1]+'</span></td></tr>'}).join('')+'</tbody></table></div>'+
+    '<p class="nota">NPS do entregável = % que deu 9–10 − % que deu 0–6, só entre quem usou. "Peso na nota geral" = correlação entre a nota do entregável e o NPS geral (de 0,4 para cima, ele move a satisfação). Decisão: compara os entregáveis entre si. Importância = posição média entre \"mais importante\" (entre quem usou) e peso na nota geral; metade de cima = importante. Nota = metade com maior NPS do entregável. "Não sabia" ≥ 15% em vermelho = problema de comunicação no onboarding. No acervo, quem marcou "não era do meu plano" fica fora da conta.</p>';
+
+  // perfil
+  function dist(campo){var t={};L.forEach(function(r){if(r[campo])t[r[campo]]=(t[r[campo]]||0)+1});var tot=Object.keys(t).reduce(function(a,k){return a+t[k]},0);
+    return Object.keys(t).sort(function(a,b){return t[b]-t[a]}).map(function(k){
+      var sub=nps(L.filter(function(r){return r[campo]===k}).map(function(r){return r.nps}));
+      return '<tr><td>'+esc((ROT[campo]||{})[k]||k)+'</td><td class="num">'+t[k]+'</td><td class="num">'+pct(t[k],tot)+'</td><td class="num">'+(sub?fmt(sub.v):'–')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="sub">Sem respostas</td></tr>'}
+  var tab=function(tit,campo){return '<div><h2>'+tit+'</h2><div class="tw"><table style="min-width:0"><thead><tr><th>Resposta</th><th>Qtd</th><th>%</th><th>NPS</th></tr></thead><tbody>'+dist(campo)+'</tbody></table></div></div>'};
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 18px">'+tab('Situação hoje','status')+tab('Motivo de saída','motivo_saida')+tab('Aula que mais ajudou','aula_top')+tab('Aulas assistidas','aulas')+tab('Atuação','atuacao')+tab('Melhor horário','horario')+tab('Duração','duracao')+tab('Ao vivo × gravado','modo')+'</div>';
+
+  // abertas
+  function abertas(campo,tit){
+    var it=L.filter(function(r){return r[campo]}).sort(function(a,b){return a.nps-b.nps});
+    return '<h2>'+tit+' <span class="sub">('+it.length+')</span></h2><div class="ab">'+(it.map(function(r){var x=r._x,cl=r.nps>=9?'p':(r.nps<=6?'d':'');
+      var quem=x.c_nome||r.nome||'Sem identificação';
+      return '<div class="it '+cl+'"><div class="meta">Nota '+r.nps+' · '+esc(quem)+(r.status?' · '+esc(ROT.status[r.status]||r.status):'')+(r.depoimento==='nome'?' · ✅ depoimento com nome':(r.depoimento==='anonimo'?' · ✅ depoimento anônimo':''))+((r.whatsapp||x.c_whatsapp)?' · <a style="color:var(--ouro)" target="_blank" href="https://wa.me/'+esc(String(r.whatsapp||x.c_whatsapp).replace(/^(?!55)/,'55'))+'">WhatsApp</a>':'')+'</div>'+esc(r[campo])+'</div>'}).join('')||'<p class="sub">Nada ainda.</p>')+'</div>'}
+  h+=abertas('nps_pq','Por que essa nota')+abertas('mudaria','O que mudaria')+abertas('mudou','O que mudou no trabalho (depoimentos)')+abertas('tema','Temas que querem estudar');
+  app.innerHTML=h;
+  app.querySelectorAll('.filtros button').forEach(function(b){b.onclick=function(){FILTRO=b.getAttribute('data-f');desenha()}});
+  document.getElementById('rel').onclick=function(e){e.preventDefault();carrega(sessionStorage.npsS)};
+  document.getElementById('csv').onclick=function(e){e.preventDefault();csv(todas)};
+}
+function csv(todas){
+  var cols=['nps','nps_pq'];ENT.forEach(function(e){cols.push('uso_'+e[0],'nota_'+e[0])});
+  cols=cols.concat(['mais_importante','menos_falta','mudaria','mudou','aula_top','atuacao','aulas','status','motivo_saida','horario','duracao','modo','tema','depoimento','nome','whatsapp']);
+  var head=['atualizado_em','completo','token','contato_nome','contato_email','segmento'].concat(cols);
+  var q=function(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"'};
+  var linhas=[head.join(';')].concat(todas.map(function(r){var x=r._x;return [x.atualizado_em,x.completo,x.token,x.c_nome,x.c_email,x.c_segmento].concat(cols.map(function(c){return r[c]})).map(q).join(';')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+linhas.join('\n')],{type:'text/csv'}));a.download='nps-oncoclass-1-0.csv';a.click();
+}
+if(new URLSearchParams(location.search).get('demo')||location.hash==='#demo'){
+  // dados fictícios só para visualizar o painel
+  var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},pick=function(a){return a[rnd(0,a.length-1)]};
+  var rs=[];for(var i=0;i<46;i++){var r={nps:pick([10,10,9,9,9,8,8,7,6,5,10,9,3])};ENT.forEach(function(e,j){var u=pick(j==5?['bastante','pouco','nao_tinha','nao_tinha','nao_sabia']:['bastante','bastante','pouco','nao_usei']);r['uso_'+e[0]]=u;if(u==='bastante'||u==='pouco')r['nota_'+e[0]]=Math.max(0,Math.min(10,r.nps+rnd(-3,2)))});
+    r.mais_importante=pick(['ao_vivo','ao_vivo','pdf','mapa','grupo']);r.menos_falta=pick(['acervo','mapa','grupo']);r.aula_top=pick(['a03','a04','a04','a06','a07','a09']);r.status=pick(['segue_1','segue_1','migrou_2','saiu']);if(r.status==='saiu')r.motivo_saida=pick(['preco','tempo','tempo','formato']);
+    r.atuacao=pick(Object.keys(ROT.atuacao));r.aulas=pick(['1-3','4-7','8+','8+']);r.horario=pick(Object.keys(ROT.horario));r.duracao=pick(Object.keys(ROT.duracao));r.modo=pick(Object.keys(ROT.modo));
+    if(i%4==0)r.nps_pq=pick(['As aulas ao vivo mudaram minha segurança na validação de prescrição.','Faltou tempo para acompanhar, mas o material é ótimo.','O mapa da aula é o que eu mais uso no plantão.']);
+    if(i%5==0)r.mudaria=pick(['Aulas mais curtas.','Mais casos clínicos práticos.','Gravação disponível mais rápido.']);
+    if(i%6==0){r.mudou='Passei a discutir os protocolos com o oncologista com muito mais segurança.';r.depoimento=pick(['nome','anonimo'])}
+    rs.push({completo:i%7!=0,atualizado_em:new Date().toISOString(),respostas:r,c_nome:'Aluna exemplo '+(i+1),c_segmento:r.status})}
+  DADOS={enviados:180,respostas:rs};desenha();
+} else if(sessionStorage.npsS) carrega(sessionStorage.npsS); else login();
+</script>
+</body></html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Oncoclass 1.0 · Sua opinião</title>
+<meta name="theme-color" content="#220C21">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#220C21;--base:#3A1838;--acento:#6E3A6A;--claro:#EADFE9;--ouro:#D2A85E;--ouro2:#E8CC92;--marfim:#F6F1E9;--mudo:#B9A6B6;
+  --r:14px;--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--marfim);background:var(--fundo);
+  background-image:radial-gradient(120% 70% at 50% -10%,#4a2047 0%,var(--base) 35%,var(--fundo) 85%);background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:5;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;background:linear-gradient(var(--fundo) 60%,rgba(34,12,33,0))}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:30px;width:auto;display:block}
+.passo{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mudo);white-space:nowrap}
+.barra{max-width:560px;margin:10px auto 0;height:3px;border-radius:3px;background:rgba(246,241,233,.12);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ouro),var(--ouro2));transition:width .35s ease}
+main{max-width:560px;margin:0 auto;padding:18px 20px 120px;min-height:calc(100% - 60px)}
+.tela{animation:entra .32s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow:after{content:"";flex:0 0 36px;height:1px;background:var(--ouro);opacity:.7}
+h1{font-size:28px;line-height:1.2;font-weight:300;letter-spacing:-.01em}
+h1 b{font-weight:800}
+h2{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.005em}
+.sub{margin-top:10px;font-size:15px;color:var(--claro);opacity:.85}
+.intro p{margin-top:14px;font-size:15.5px;color:var(--claro)}
+.intro .ass{margin-top:18px;font-size:14px;color:var(--mudo)}
+.intro .ass b{color:var(--marfim);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid rgba(210,168,94,.45);color:var(--ouro2)}
+/* escala 0-10 */
+.escala{margin-top:24px}
+.esc-bts{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.esc-bts button{height:46px;border-radius:10px;border:1px solid rgba(246,241,233,.18);background:rgba(246,241,233,.05);
+  color:var(--marfim);font:700 15px var(--sans);cursor:pointer;transition:background .15s,border-color .15s,transform .1s;padding:0;min-width:0}
+.esc-bts button:active{transform:scale(.94)}
+.esc-bts button.on{background:var(--ouro);border-color:var(--ouro);color:var(--fundo)}
+.esc-leg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mudo)}
+/* opções */
+.ops{display:grid;gap:10px;margin-top:22px}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:var(--r);
+  border:1px solid rgba(246,241,233,.16);background:rgba(246,241,233,.045);color:var(--marfim);font:500 15.5px/1.35 var(--sans);cursor:pointer;
+  transition:background .15s,border-color .15s}
+.op:hover{border-color:rgba(210,168,94,.55)}
+.op .bola{flex:0 0 20px;height:20px;border-radius:50%;border:1.5px solid rgba(246,241,233,.4);display:grid;place-items:center}
+.op.on{border-color:var(--ouro);background:rgba(210,168,94,.13)}
+.op.on .bola{border-color:var(--ouro);background:var(--ouro)}
+.op.on .bola:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--fundo)}
+.grupo{margin-top:22px}
+.grupo h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mudo);margin-bottom:-10px}
+.ops.mini{grid-template-columns:1fr 1fr}
+.ops.mini .op{font-size:14px;padding:12px 12px}
+/* entregável */
+.ent-num{font-size:12px;font-weight:600;color:var(--mudo);margin-top:4px}
+.nota-box{margin-top:26px;padding:18px 16px 16px;border-radius:var(--r);background:rgba(234,223,233,.06);border:1px solid rgba(210,168,94,.28);animation:entra .3s ease both}
+.nota-box h3{font-size:15.5px;font-weight:600}
+.nota-box .escala{margin-top:14px}
+textarea,input[type=text],input[type=tel]{width:100%;margin-top:20px;padding:14px 15px;border-radius:var(--r);border:1px solid rgba(246,241,233,.2);
+  background:rgba(246,241,233,.06);color:var(--marfim);font:400 16px/1.45 var(--sans);outline:none;resize:vertical}
+textarea{min-height:130px}
+textarea:focus,input:focus{border-color:var(--ouro)}
+::placeholder{color:rgba(246,241,233,.4)}
+input+input{margin-top:10px}
+.dica{margin-top:8px;font-size:12.5px;color:var(--mudo)}
+/* navegação */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(34,12,33,0),var(--fundo) 38%)}
+.nav-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.voltar{background:none;border:0;color:var(--mudo);font:600 14px var(--sans);padding:14px 6px;cursor:pointer}
+.voltar[hidden]{display:none}
+.seguir{flex:1;height:54px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:#2a1028;
+  font:800 15.5px var(--sans);letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px -10px rgba(210,168,94,.7);transition:opacity .2s,transform .1s}
+.seguir:active{transform:scale(.98)}
+.seguir:disabled{opacity:.35;box-shadow:none;cursor:default}
+.pular{background:none;border:0;color:var(--claro);opacity:.75;font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;padding:14px 4px;cursor:pointer}
+.pular[hidden]{display:none}
+/* fim */
+.fim{text-align:center;padding-top:40px}
+.fim .selo{width:74px;height:74px;margin:0 auto 22px;border-radius:50%;border:1.5px solid var(--ouro);display:grid;place-items:center}
+.fim .selo svg{width:32px;height:32px}
+.fim h1{font-size:30px}
+.fim p{margin-top:14px;font-size:15.5px;color:var(--claro)}
+.erro{margin-top:14px;font-size:13px;color:#f0a3a3}
+@media (max-width:370px){.esc-bts{gap:3px}.esc-bts button{font-size:13.5px;height:42px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><img src="img/logo.svg" alt="Oncoclass 1.0"><span class="passo" id="passo"></span></div>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main id="tela"></main>
+<nav class="nav"><div class="nav-in">
+  <button class="voltar" id="voltar" hidden>← Voltar</button>
+  <button class="pular" id="pular" hidden>Pular</button>
+  <button class="seguir" id="seguir">Começar</button>
+</div></nav>
+
+<script>
+// ===== Configuração (url vazia = modo prévia: nada é enviado) =====
+window.NPS = {
+  pesquisa: 'nps-oncoclass-1-0',
+  url: 'https://dbususnqmikxfllvtitl.supabase.co/rest/v1/rpc/nps_registrar',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRidXN1c25xbWlreGZsbHZ0aXRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExNDI2MzcsImV4cCI6MjEwNjcxODYzN30.0TjGZ5ao1dY3TJOfzNuS4vDzc55lAUFdzYntqDw79gU',
+  // os 6 entregáveis prometidos na oferta da 1.0 (lp.oncointelecto.com.br, seção "O que você recebe")
+  entregaveis: [
+    {k:'ao_vivo',   t:'Aula ao vivo de quarta',         d:'A aula das 20h com a Ellen, um tema completo, com perguntas no final.'},
+    {k:'gravacao',  t:'Gravação na área de membros',    d:'A aula gravada, para assistir ou rever quando quiser.'},
+    {k:'pdf',       t:'Material em PDF de cada aula',   d:'O PDF completo de cada tema, para não precisar copiar tudo ao vivo.'},
+    {k:'mapa',      t:'Mapa da aula',                   d:'O resumo de 1 página com o esquema do tema, para revisar no plantão.'},
+    {k:'grupo',     t:'Grupo de assinantes',            d:'O grupo para tirar dúvidas com a Ellen e trocar com outros farmacêuticos de Oncologia.'},
+    {k:'acervo',    t:'Acervo Oncoclass 2025',          d:'As 5 aulas gravadas de 2025: Mieloma Múltiplo, Câncer de Mama, Próstata, Pulmão e Colorretal.', extra:['nao_tinha','Não era do meu plano']}
+  ],
+  // calendário das 12 aulas da oferta
+  aulas: [['a01','Como se tornar um expert em Oncologia'],['a02','Grupos farmacológicos da Oncologia'],['a03','CAR-T e terapias celulares'],
+    ['a04','Cálculos em Oncologia'],['a05','Pesquisa clínica: estudos e endpoints'],['a06','Anticorpos conjugados a droga (ADC)'],['a07','Onco-hematologia'],
+    ['a08','Anticorpos biespecíficos'],['a09','Emergências oncológicas'],['a10','Vacinas de mRNA contra o câncer'],['a11','Carreira em Oncologia'],
+    ['a12','O profissional de Oncologia do futuro'],['nao_lembro','Não lembro / não assisti']]
+};
+</script>
+<script>
+(function(){
+var C = window.NPS, E = C.entregaveis;
+var q = new URLSearchParams(location.search);
+var token = (q.get('c') || '').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+var CHAVE = 'nps10:' + (token || 'anon');
+var st = {};
+try { st = JSON.parse(localStorage.getItem(CHAVE) || '{}'); } catch(e){}
+if (!st.id) st.id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c=='x'?r:(r&3|8)).toString(16)}));
+if (!st.r) st.r = {};
+var R = st.r;
+var idx = st.i || 0;
+
+function salvaLocal(){ st.i = idx; try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch(e){} }
+var envT;
+function envia(fim){
+  salvaLocal();
+  if (!C.url) return;
+  clearTimeout(envT);
+  envT = setTimeout(function(){
+    fetch(C.url, {method:'POST', keepalive:true,
+      headers:{'Content-Type':'application/json', apikey:C.key, Authorization:'Bearer ' + C.key},
+      body: JSON.stringify({p:{id:st.id, token:token, pesquisa:C.pesquisa, completo:!!fim, respostas:R,
+        utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', pagina:location.pathname}})
+    }).catch(function(){});
+  }, fim ? 0 : 400);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+function usados(){ return E.filter(function(e){ var u=R['uso_'+e.k]; return u==='bastante'||u==='pouco'; }); }
+
+// ---------- telas ----------
+var T = [];
+T.push({id:'intro', intro:true});
+T.push({id:'nps', tipo:'escala', eb:'Para começar', h:'De 0 a 10, quanto você recomendaria a <b>Oncoclass</b> para uma colega farmacêutica?', campo:'nps', leg:['Nada provável','Com certeza']});
+T.push({id:'nps_pq', tipo:'texto', eb:'Sua nota', h:function(){ var n=R.nps; return n>=9?'Que bom! O que fez você dar essa nota?':(n>=7?'O que faltou para ser um 10?':'Obrigada pela sinceridade. O que pesou nessa nota?'); }, campo:'nps_pq', ph:'Escreva com suas palavras…', opcional:true});
+E.forEach(function(e,i){
+  T.push({id:'ent_'+e.k, tipo:'entregavel', e:e, n:i+1});
+});
+T.push({id:'mais', tipo:'escolha', eb:'Entre tudo que você usou', h:'Qual foi o <b>mais importante</b> para você?', campo:'mais_importante',
+  ops:function(){ return usados().map(function(e){return [e.k,e.t]}); }, se:function(){ return usados().length>1; }});
+T.push({id:'menos', tipo:'escolha', eb:'E no outro extremo', h:'De qual você <b>menos sentiria falta</b>?', campo:'menos_falta',
+  ops:function(){ return usados().filter(function(e){return e.k!==R.mais_importante}).map(function(e){return [e.k,e.t]}); }, se:function(){ return usados().length>2; }});
+T.push({id:'mudaria', tipo:'texto', eb:'Melhorias', h:'Se você pudesse mudar <b>uma coisa</b> na Oncoclass, o que seria e como?', campo:'mudaria', ph:'Pode ser uma aula, um material, o horário, o grupo…', opcional:true});
+T.push({id:'mudou', tipo:'texto', eb:'Resultado', h:'O que mudou no seu <b>trabalho</b> depois da Oncoclass?', sub:'Uma situação real ajuda muito: um caso, uma conversa com o médico, uma decisão que você tomou com mais segurança.', campo:'mudou', ph:'Conte com suas palavras…', opcional:true});
+T.push({id:'aula_top', tipo:'escolha', eb:'As 12 aulas', h:'Qual <b>aula</b> mais te ajudou?', campo:'aula_top', ops:C.aulas});
+T.push({id:'atuacao', tipo:'escolha', eb:'Sobre você', h:'Onde você atua hoje?', campo:'atuacao', ops:[
+  ['onco_hosp','Farmácia oncológica hospitalar'],['onco_clinica','Clínica ou ambulatório de oncologia'],['farmacia_outra','Farmácia, em outra área'],
+  ['industria','Indústria ou pesquisa clínica'],['estudante','Estudante ou residente'],['outra_saude','Outra área da saúde']]});
+T.push({id:'aulas', tipo:'escolha', eb:'Sobre você', h:'Quantas aulas da Oncoclass você assistiu, ao vivo ou gravadas?', campo:'aulas', ops:[
+  ['0','Nenhuma ainda'],['1-3','De 1 a 3'],['4-7','De 4 a 7'],['8+','8 ou mais']]});
+T.push({id:'status', tipo:'escolha', eb:'Sobre você', h:'Hoje você ainda faz parte da Oncoclass?', campo:'status', ops:[
+  ['segue_1','Sim, sigo na Oncoclass 1.0'],['migrou_2','Sim, migrei para a Oncoclass 2.0'],['saiu','Não, saí ou não renovei']]});
+T.push({id:'motivo', tipo:'escolha', eb:'Só mais isso', h:'O que mais pesou para você sair?', campo:'motivo_saida', se:function(){ return R.status==='saiu'; }, ops:[
+  ['preco','O preço'],['tempo','Falta de tempo para acompanhar'],['conteudo','O conteúdo não era o que eu esperava'],['formato','O formato ou o horário das aulas'],
+  ['aprendi','Já aprendi o que precisava'],['outro','Outro motivo']]});
+T.push({id:'formato', tipo:'formato', eb:'Formato ideal', h:'Como seria o formato ideal das aulas para você?'});
+T.push({id:'tema', tipo:'texto', eb:'Próximos temas', h:'Que tema de Oncologia você <b>mais quer estudar</b> com a Ellen agora?', campo:'tema', ph:'Ex.: imunoterapia, manejo de toxicidades, onco-hemato…', opcional:true});
+T.push({id:'depo', tipo:'escolha', eb:'Último passo', h:'Podemos usar o que você escreveu como <b>depoimento</b>?', campo:'depoimento', ops:[
+  ['nome','Sim, com meu nome'],['anonimo','Sim, sem meu nome'],['nao','Prefiro que não']]});
+T.push({id:'contato', tipo:'contato', eb:'Opcional', h:'Quer que a Ellen fale com você sobre suas respostas?', sub:'Deixe nome e WhatsApp. Se preferir, é só pular.',
+  se:function(){ return !token || R.depoimento==='nome'; }});
+T.push({id:'fim', fim:true});
+
+function visiveis(){ return T.filter(function(t){ return !t.se || t.se(); }); }
+function atual(){ var v=visiveis(); if (idx>=v.length) idx=v.length-1; return v[idx]; }
+
+var $tela=document.getElementById('tela'), $seg=document.getElementById('seguir'), $vol=document.getElementById('voltar'),
+    $pul=document.getElementById('pular'), $barra=document.getElementById('barra'), $passo=document.getElementById('passo');
+
+function escalaHTML(campo, leg){
+  var h='<div class="escala"><div class="esc-bts" role="radiogroup">';
+  for (var n=0;n<=10;n++) h+='<button type="button" role="radio" aria-checked="'+(R[campo]===n)+'" data-campo="'+campo+'" data-n="'+n+'" class="'+(R[campo]===n?'on':'')+'">'+n+'</button>';
+  return h+'</div><div class="esc-leg"><span>'+leg[0]+'</span><span>'+leg[1]+'</span></div></div>';
+}
+function opsHTML(campo, ops, mini){
+  return '<div class="ops'+(mini?' mini':'')+'">'+ops.map(function(o){
+    return '<button type="button" class="op'+(R[campo]===o[0]?' on':'')+'" data-campo="'+campo+'" data-v="'+esc(o[0])+'"><span class="bola"></span><span>'+esc(o[1])+'</span></button>';
+  }).join('')+'</div>';
+}
+function cab(t){
+  var h = typeof t.h==='function' ? t.h() : t.h;
+  return '<p class="eyebrow">'+t.eb+'</p><h2>'+h+'</h2>'+(t.sub?'<p class="sub">'+t.sub+'</p>':'');
+}
+
+function pronto(t){
+  if (t.intro || t.fim) return true;
+  if (t.tipo==='escala') return typeof R[t.campo]==='number';
+  if (t.tipo==='escolha') return !!R[t.campo];
+  if (t.tipo==='texto' || t.tipo==='contato') return true;
+  if (t.tipo==='entregavel'){ var u=R['uso_'+t.e.k]; if(!u) return false; if(u==='bastante'||u==='pouco') return typeof R['nota_'+t.e.k]==='number'; return true; }
+  if (t.tipo==='formato') return !!(R.horario && R.duracao && R.modo);
+  return true;
+}
+
+function render(){
+  var v=visiveis(), t=atual(), h='';
+  var pct = t.intro ? 0 : Math.round(idx/(v.length-1)*100);
+  $barra.style.width = pct+'%';
+  $passo.textContent = (t.intro||t.fim) ? '' : (pct<100 ? pct+'%' : '');
+  if (t.intro){
+    h='<div class="intro"><p class="eyebrow">Pesquisa com alunos da 1.0</p><h1>Sua opinião vai <b>construir a próxima Oncoclass</b></h1>'+
+      '<p>Quero saber, com sinceridade, o que funcionou para você e o que eu posso fazer melhor: cada aula, cada material, o grupo.</p>'+
+      '<p>Leva uns <b>4 minutos</b> e eu leio todas as respostas.</p>'+
+      '<p class="ass">— <b>Ellen Mayara</b>, Farmacêutica e professora da Oncoclass</p>'+
+      '<div class="chips"><span class="chip">4 minutos</span><span class="chip">Toque para responder</span><span class="chip">Pode parar e voltar depois</span></div></div>';
+  } else if (t.fim){
+    h='<div class="fim"><div class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="#D2A85E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>'+
+      '<h1>Obrigada de <b>verdade</b></h1><p>Suas respostas já chegaram para mim. Elas vão direto para o planejamento das próximas aulas.</p>'+
+      '<p class="ass" style="margin-top:22px;color:var(--mudo);font-size:14px">— Ellen</p></div>';
+  } else if (t.tipo==='escala'){
+    h=cab(t)+escalaHTML(t.campo,t.leg);
+  } else if (t.tipo==='texto'){
+    h=cab(t)+'<textarea id="txt" maxlength="2000" placeholder="'+esc(t.ph||'')+'">'+esc(R[t.campo]||'')+'</textarea>';
+  } else if (t.tipo==='escolha'){
+    var ops = typeof t.ops==='function' ? t.ops() : t.ops;
+    h=cab(t)+opsHTML(t.campo, ops);
+  } else if (t.tipo==='entregavel'){
+    var e=t.e, u=R['uso_'+e.k];
+    h='<p class="eyebrow">Entregável '+t.n+' de '+E.length+'</p><h2>'+esc(e.t)+'</h2><p class="sub">'+esc(e.d)+'</p>'+
+      '<div class="grupo"><h3>Você usou?</h3>'+opsHTML('uso_'+e.k,[['bastante','Usei bastante'],['pouco','Usei pouco'],['nao_usei','Não usei'],['nao_sabia','Não sabia que existia']].concat(e.extra?[e.extra]:[]),true)+'</div>'+
+      ((u==='bastante'||u==='pouco') ? '<div class="nota-box"><h3>De 0 a 10, quanto isso te ajudou?</h3>'+escalaHTML('nota_'+e.k,['Nada','Muito'])+'</div>' : '');
+  } else if (t.tipo==='formato'){
+    h=cab(t)+
+      '<div class="grupo"><h3>Melhor horário</h3>'+opsHTML('horario',[['ter_qui_noite','Ter a qui, à noite'],['seg_sex_noite','Seg ou sex, à noite'],['sab_manha','Sábado de manhã'],['gravado','Tanto faz, vejo gravado']],true)+'</div>'+
+      '<div class="grupo"><h3>Duração</h3>'+opsHTML('duracao',[['ate1h','Até 1 hora'],['1h-1h30','1h a 1h30'],['1h30-2h','1h30 a 2h'],['mais2h','Mais, se tiver conteúdo']],true)+'</div>'+
+      '<div class="grupo"><h3>Você prefere</h3>'+opsHTML('modo',[['ao_vivo','Ao vivo'],['gravado','Gravado'],['os_dois','Os dois']],true)+'</div>';
+  } else if (t.tipo==='contato'){
+    h=cab(t)+'<input type="text" id="nome" maxlength="120" autocomplete="name" placeholder="Seu nome" value="'+esc(R.nome||'')+'">'+
+      '<input type="tel" id="whats" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="WhatsApp com DDD" value="'+esc(R.whatsapp||'')+'">';
+  }
+  $tela.innerHTML='<section class="tela">'+h+'</section>';
+  $vol.hidden = t.intro || t.fim || idx<=1;
+  $pul.hidden = !t.opcional && t.tipo!=='contato';
+  $seg.style.display = t.fim ? 'none' : '';
+  $seg.textContent = t.intro ? 'Começar' : (visiveis()[idx+1] && visiveis()[idx+1].fim ? 'Enviar respostas' : 'Continuar');
+  $seg.disabled = !pronto(t);
+  window.scrollTo(0,0);
+  var ta=document.getElementById('txt');
+  if (ta) ta.addEventListener('input', function(){ R[t.campo]=ta.value.slice(0,2000); salvaLocal(); });
+}
+
+function guardaCampos(){
+  var t=atual();
+  if (t.tipo==='texto'){ var ta=document.getElementById('txt'); if (ta) R[t.campo]=ta.value.trim().slice(0,2000); }
+  if (t.tipo==='contato'){ R.nome=(document.getElementById('nome').value||'').trim().slice(0,120); R.whatsapp=(document.getElementById('whats').value||'').replace(/\D/g,'').slice(0,13); }
+}
+function limpaOcultos(){
+  // respostas de telas que deixaram de aparecer não contam
+  E.forEach(function(e){ var u=R['uso_'+e.k]; if (u!=='bastante' && u!=='pouco') delete R['nota_'+e.k]; });
+  var ks=usados().map(function(e){return e.k});
+  if (R.mais_importante && ks.indexOf(R.mais_importante)<0) delete R.mais_importante;
+  if (R.menos_falta && (ks.indexOf(R.menos_falta)<0 || R.menos_falta===R.mais_importante)) delete R.menos_falta;
+  if (R.status!=='saiu') delete R.motivo_saida;
+}
+function avanca(){
+  guardaCampos(); limpaOcultos();
+  var v=visiveis();
+  if (idx < v.length-1) idx++;
+  var fim = visiveis()[idx].fim;
+  envia(fim);
+  render();
+}
+
+$seg.addEventListener('click', function(){ if (!$seg.disabled) avanca(); });
+$pul.addEventListener('click', function(){ var t=atual(); if (t.campo) R[t.campo]=''; if (t.tipo==='contato'){R.nome='';R.whatsapp='';} limpaOcultos(); var v=visiveis(); if (idx<v.length-1) idx++; envia(visiveis()[idx].fim); render(); });
+$vol.addEventListener('click', function(){ guardaCampos(); if (idx>0) idx--; salvaLocal(); render(); });
+
+$tela.addEventListener('click', function(ev){
+  var b=ev.target.closest('button[data-campo]'); if (!b) return;
+  var campo=b.getAttribute('data-campo'), t=atual();
+  if (b.hasAttribute('data-n')) R[campo]=+b.getAttribute('data-n'); else R[campo]=b.getAttribute('data-v');
+  limpaOcultos(); salvaLocal();
+  var unico = (t.tipo==='escala') || (t.tipo==='escolha');
+  render();
+  if (unico) setTimeout(function(){ if (atual()===t && pronto(t)) avanca(); }, 260);
+  else if (t.tipo==='entregavel' && (campo.indexOf('nota_')===0 || R[campo]==='nao_usei' || R[campo]==='nao_sabia' || R[campo]==='nao_tinha')) setTimeout(function(){ if (atual()===t && pronto(t)) avanca(); }, 320);
+});
+
+// respondeu tudo antes? abre no fim
+if (st.fim) idx = visiveis().length-1;
+var _env = envia; envia = function(f){ if (f) st.fim = true; _env(f); };
+render();
+})();
+</script>
+</body>
+</html>
